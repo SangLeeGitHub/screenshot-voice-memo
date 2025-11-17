@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Memo Recorder</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      max-width: 350px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .status {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .status.recording {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    .timer {
+      font-size: 32px;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 25px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visualizer {
+      height: 60px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 10px;
+    }
+
+    .bar {
+      width: 4px;
+      background: #667eea;
+      border-radius: 2px;
+      transition: height 0.1s ease;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      outline: none;
+    }
+
+    #stopBtn {
+      background: #dc3545;
+      color: white;
+    }
+
+    #stopBtn:hover {
+      background: #c82333;
+      transform: scale(1.05);
+    }
+
+    #stopBtn:active {
+      transform: scale(0.95);
+    }
+
+    .error {
+      color: #dc3545;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    .permission-prompt {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: #fff3cd;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎤 보이스 메모</h1>
+    <div class="status" id="status">녹음 중...</div>
+    <div class="timer" id="timer">00:00</div>
+
+    <div class="visualizer" id="visualizer">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <button id="stopBtn">녹음 완료</button>
+    <div class="error" id="error"></div>
+    <div class="permission-prompt" id="permissionPrompt">
+      마이크 권한이 필요합니다. 브라우저에서 권한을 허용해주세요.
+    </div>
+  </div>
+
+  <script src="recorder.js"></script>
+</body>
+</html>

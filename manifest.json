@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Screenshot Voice Memo",
+  "version": "1.0",
+  "description": "Capture screenshot and record voice memo with Ctrl+Shift+Z",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "trigger-screenshot-memo": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Z"
+      },
+      "description": "Take screenshot and start voice memo"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["recorder.html", "viewer.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
